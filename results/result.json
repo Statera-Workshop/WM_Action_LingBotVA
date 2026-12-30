@@ -1,0 +1,17 @@
+{
+ "name": "vla4_lingbot_va",
+ "group": "P4_VLA",
+ "stage": "S-infer",
+ "verdict": "pass",
+ "reason": "stable, below the mean-action error",
+ "metric": "normalised action error (lower is better)",
+ "value": 0.6117,
+ "chance": 0.6566,
+ "first10_loss": null,
+ "last10_loss": null,
+ "gpu_h": 1.686,
+ "gpu": "1",
+ "seed": 777,
+ "date": "2026-12-30 16:58",
+ "notes": "LingBot-VA (Causal World Modeling for Robot Control, 2026), autoregressive video-action model, LIBERO-Long checkpoint, LeRobot port, text encoder on the CPU; weights lerobot/lingbot_va_libero_long; 56 frames of 8 LIBERO episodes, open loop; error per dimension [0.62, 0.76, 0.55, 0.75, 0.6, 0.49, 0.51]; camera names match; peak VRAM 12.4 GiB; seed 777"
+}
