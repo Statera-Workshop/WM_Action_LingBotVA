@@ -17,15 +17,15 @@ Part of the *Physical AI* model library of **Statera-Workshop** (PAI-SG Phase 4)
 | --- | --- |
 | Check level | **S - first-pass check**: the model runs and converges on a small benchmark under a short fixed budget. Not a performance claim; the detailed verification follows later. |
 | What was run | public pretrained weights, inference only |
-| Data | 8 recorded LIBERO demonstrations (200 frames), open loop |
+| Data | 8 recorded LIBERO demonstrations, open loop |
 | Verdict | **pass** - stable, below the mean-action error |
-| Metric | normalised action error (lower is better) = **0.6117** (reference: chance / trivial baseline = 0.6566) |
-| Compute | 1.686 GPU-h on one RTX 4090, seed 777 |
+| Metric | normalised action error (lower is better) = **0.1365** (reference: chance / trivial baseline = 0.6884) |
+| Compute | 0.305 GPU-h on one RTX 4090, seed 777 |
 
 
 ## Notes
 
-LingBot-VA (Causal World Modeling for Robot Control, 2026), autoregressive video-action model, LIBERO-Long checkpoint, LeRobot port, text encoder on the CPU; weights lerobot/lingbot_va_libero_long; 56 frames of 8 LIBERO episodes, open loop; error per dimension [0.62, 0.76, 0.55, 0.75, 0.6, 0.49, 0.51]; camera names match; peak VRAM 12.4 GiB; seed 777
+LingBot-VA (Causal World Modeling for Robot Control, 2026), autoregressive video-action model, LIBERO-Long checkpoint, LeRobot port, text encoder on the CPU; weights lerobot/lingbot_va_libero_long; 2197 frames of 8 whole LIBERO episodes, open loop with recorded images and actions as history; error per dimension [0.14, 0.13, 0.11, 0.19, 0.18, 0.15, 0.05]. Second test: the first one (0.6117, reference 0.6566) reset the model at every frame, gave it one image and left the pictures mirrored, which does not fit this autoregressive model; peak VRAM 13.2 GiB; seed 777
 
 ## Method and Workshop deviations
 
@@ -35,9 +35,9 @@ See the docstring at the top of `code/vla_replay.py`: it names the paper, what i
 
 ```bash
 # 1. data (see code/prep_*.py where present), 2. the check:
-python code/vla_replay.py --model lingbot_va
+python code/vla_replay.py --model lingbot_va2
 python - <<'EOF'
-import json; print(json.load(open("runs/vla4_lingbot_va/result.json")))
+import json; print(json.load(open("runs/vla4_lingbot_va2/result.json")))
 EOF
 ```
 
